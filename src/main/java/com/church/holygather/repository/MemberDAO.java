@@ -1,0 +1,44 @@
+package com.church.holygather.repository;
+
+import com.church.holygather.model.Member;
+import com.church.holygather.util.DatabaseHelper;
+import java.sql.*;
+import java.util.Optional;
+
+public class MemberDAO {
+    public void addMember(Member member) {
+        String sql = "INSERT INTO MEMBERS (uuid, name, church, conference_id, package_type) VALUES (?, ?, ?, ?, ?)";
+        try (Connection conn = DatabaseHelper.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, member.getUuid());
+            pstmt.setString(2, member.getName());
+            pstmt.setString(3, member.getChurch());
+            pstmt.setInt(4, member.getConferenceId());
+            pstmt.setString(5, member.getPackageType());
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Optional<Member> getMemberByUuid(String uuid) {
+        String sql = "SELECT * FROM MEMBERS WHERE uuid = ?";
+        try (Connection conn = DatabaseHelper.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, uuid);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(Member.builder()
+                            .id(rs.getInt("id"))
+                            .uuid(rs.getString("uuid"))
+                            .name(rs.getString("name"))
+                            .church(rs.getString("church"))
+                            .conferenceId(rs.getInt("conference_id"))
+                            .packageType(rs.getString("package_type"))
+                            .build());
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return Optional.empty();
+    }
+}
