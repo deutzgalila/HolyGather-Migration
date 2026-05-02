@@ -1,0 +1,8 @@
+target/
+*.class
+*.log
+data/*.db
+data/*.trace.db
+holygather_backup.sql
+dependency-reduced-pom.xml
+.mvn/wrapper/maven-wrapper.jar

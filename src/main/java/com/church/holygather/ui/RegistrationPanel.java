@@ -107,11 +107,15 @@ public class RegistrationPanel extends JPanel {
     private void addFormField(JPanel panel, String label, JComponent field, GridBagConstraints gbc, int row) {
         gbc.gridy = row;
         gbc.gridx = 0;
+        gbc.weightx = 0;
+        gbc.fill = GridBagConstraints.NONE;
         JLabel lbl = new JLabel(label);
         lbl.setFont(StyleConstants.REGULAR_FONT);
         lbl.setForeground(StyleConstants.BURGUNDY);
         panel.add(lbl, gbc);
         gbc.gridx = 1;
+        gbc.weightx = 1.0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
         panel.add(field, gbc);
     }
 }

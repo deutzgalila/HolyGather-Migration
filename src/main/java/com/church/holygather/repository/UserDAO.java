@@ -52,7 +52,7 @@ public class UserDAO {
 
     public List<User> getAllUsers() {
         List<User> users = new ArrayList<>();
-        String sql = "SELECT id, username, role FROM USERS WHERE role != 'SUPERUSER'";
+        String sql = "SELECT id, username, role FROM USERS WHERE role != 'ROLE_SUPERADMIN'";
         try (Connection conn = DatabaseHelper.getConnection(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 users.add(User.builder()

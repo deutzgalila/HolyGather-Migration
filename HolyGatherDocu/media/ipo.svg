@@ -1,0 +1,14 @@
+<svg width="600" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect x="10" y="50" width="150" height="100" fill="none" stroke="black" stroke-width="2"/>
+  <text x="85" y="105" font-family="Arial" font-size="20" text-anchor="middle">INPUT</text>
+  <line x1="160" y1="100" x2="210" y2="100" stroke="black" stroke-width="2"/>
+  <polygon points="210,100 200,95 200,105" fill="black"/>
+  
+  <rect x="220" y="50" width="150" height="100" fill="none" stroke="black" stroke-width="2"/>
+  <text x="295" y="105" font-family="Arial" font-size="20" text-anchor="middle">PROCESS</text>
+  <line x1="370" y1="100" x2="420" y2="100" stroke="black" stroke-width="2"/>
+  <polygon points="420,100 410,95 410,105" fill="black"/>
+  
+  <rect x="430" y="50" width="150" height="100" fill="none" stroke="black" stroke-width="2"/>
+  <text x="505" y="105" font-family="Arial" font-size="20" text-anchor="middle">OUTPUT</text>
+</svg>

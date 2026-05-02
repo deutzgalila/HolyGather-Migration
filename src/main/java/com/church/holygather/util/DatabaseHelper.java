@@ -7,39 +7,32 @@ import java.sql.Statement;
 import java.sql.ResultSet;
 
 public class DatabaseHelper {
-    private static final String BASE_URL = "jdbc:mysql://localhost:3306/";
-    private static final String DB_NAME = "holygatherdb";
-    private static final String USER = "root";
-    private static final String PASSWORD = ""; // Default XAMPP password is empty
+    private static final String DB_PATH = "./data/holygatherdb";
+    private static final String BASE_URL = "jdbc:h2:" + DB_PATH + ";AUTO_SERVER=TRUE;MODE=MySQL";
+    private static final String USER = "sa";
+    private static final String PASSWORD = "";
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(BASE_URL + DB_NAME, USER, PASSWORD);
+        return DriverManager.getConnection(BASE_URL, USER, PASSWORD);
     }
 
     public static void initializeDatabase() {
-        try (Connection conn = DriverManager.getConnection(BASE_URL, USER, PASSWORD);
+        try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
             
-            // Create database if not exists
-            stmt.execute("CREATE DATABASE IF NOT EXISTS " + DB_NAME);
-            stmt.execute("USE " + DB_NAME);
-
-            // Users Table for Authentication
+            // 1. Create USERS table
             stmt.execute("CREATE TABLE IF NOT EXISTS USERS (" +
                     "id INT AUTO_INCREMENT PRIMARY KEY," +
                     "username VARCHAR(50) UNIQUE NOT NULL," +
                     "password VARCHAR(255) NOT NULL," +
-                    "role VARCHAR(20) NOT NULL" +
-                    ") ENGINE=InnoDB");
+                    "role VARCHAR(50) NOT NULL" +
+                    ")");
 
-            // Seed SuperUser if not exists
-            try (ResultSet rs = stmt.executeQuery("SELECT 1 FROM USERS WHERE username = 'joan'")) {
-                if (!rs.next()) {
-                    stmt.execute("INSERT INTO USERS (username, password, role) VALUES ('joan', 'pass123', 'SUPERUSER')");
-                }
-            }
+            // Seed Clean Users
+            seedUser(stmt, "joan", "pass123", "ROLE_SUPERADMIN");
+            seedUser(stmt, "galila", "pass123", "ROLE_ADMIN");
 
-            // Conferences Table
+            // 2. Create CONFERENCES table
             stmt.execute("CREATE TABLE IF NOT EXISTS CONFERENCES (" +
                     "id INT AUTO_INCREMENT PRIMARY KEY," +
                     "name VARCHAR(255) NOT NULL," +
@@ -50,9 +43,9 @@ public class DatabaseHelper {
                     "price_reg DECIMAL(10,2)," +
                     "price_hotel DECIMAL(10,2)," +
                     "price_food DECIMAL(10,2)" +
-                    ") ENGINE=InnoDB");
+                    ")");
 
-            // Members Table
+            // 3. Create MEMBERS table
             stmt.execute("CREATE TABLE IF NOT EXISTS MEMBERS (" +
                     "id INT AUTO_INCREMENT PRIMARY KEY," +
                     "uuid VARCHAR(36) UNIQUE NOT NULL," +
@@ -61,9 +54,9 @@ public class DatabaseHelper {
                     "conference_id INT," +
                     "package_type VARCHAR(50)," +
                     "FOREIGN KEY (conference_id) REFERENCES CONFERENCES(id)" +
-                    ") ENGINE=InnoDB");
+                    ")");
 
-            // Meal Tracking Table
+            // 4. Create MEAL_TRACKER table
             stmt.execute("CREATE TABLE IF NOT EXISTS MEAL_TRACKER (" +
                     "id INT AUTO_INCREMENT PRIMARY KEY," +
                     "member_id INT," +
@@ -72,10 +65,28 @@ public class DatabaseHelper {
                     "consumed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
                     "UNIQUE(member_id, meal_type, day_number)," +
                     "FOREIGN KEY (member_id) REFERENCES MEMBERS(id)" +
-                    ") ENGINE=InnoDB");
+                    ")");
+            
+            // Seed a starter conference so dropdowns aren't empty
+            try (ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM CONFERENCES")) {
+                if (rs.next() && rs.getInt(1) == 0) {
+                    stmt.execute("INSERT INTO CONFERENCES (name, venue, capacity, start_date, duration_days, price_reg, price_hotel, price_food) " +
+                            "VALUES ('Ladies Ministry 2026', 'Main Hall', 500, '2026-05-01', 3, 500, 1500, 2500)");
+                }
+            }
+
         } catch (SQLException e) {
-            System.err.println("Ensure XAMPP MySQL is running!");
             e.printStackTrace();
+        }
+    }
+
+    private static void seedUser(Statement stmt, String username, String password, String role) throws SQLException {
+        String query = String.format("SELECT 1 FROM USERS WHERE username = '%s'", username);
+        try (ResultSet rs = stmt.executeQuery(query)) {
+            if (!rs.next()) {
+                stmt.execute(String.format("INSERT INTO USERS (username, password, role) VALUES ('%s', '%s', '%s')", 
+                                          username, password, role));
+            }
         }
     }
 }

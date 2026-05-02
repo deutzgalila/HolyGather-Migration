@@ -1,0 +1,20 @@
+<svg width="400" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect x="100" y="10" width="200" height="50" rx="25" ry="25" fill="none" stroke="black" stroke-width="2"/>
+  <text x="200" y="40" font-family="Arial" font-size="16" text-anchor="middle">START</text>
+  <line x1="200" y1="60" x2="200" y2="90" stroke="black" stroke-width="2"/>
+  
+  <rect x="100" y="90" width="200" height="60" fill="none" stroke="black" stroke-width="2"/>
+  <text x="200" y="125" font-family="Arial" font-size="16" text-anchor="middle">Role Selection</text>
+  <line x1="200" y1="150" x2="200" y2="180" stroke="black" stroke-width="2"/>
+  
+  <rect x="100" y="180" width="200" height="60" fill="none" stroke="black" stroke-width="2"/>
+  <text x="200" y="215" font-family="Arial" font-size="16" text-anchor="middle">Login Form</text>
+  <line x1="200" y1="240" x2="200" y2="270" stroke="black" stroke-width="2"/>
+  
+  <polygon points="200,270 100,320 200,370 300,320" fill="none" stroke="black" stroke-width="2"/>
+  <text x="200" y="325" font-family="Arial" font-size="14" text-anchor="middle">Valid Role?</text>
+  
+  <line x1="200" y1="370" x2="200" y2="400" stroke="black" stroke-width="2"/>
+  <rect x="50" y="400" width="300" height="80" fill="none" stroke="black" stroke-width="2"/>
+  <text x="200" y="445" font-family="Arial" font-size="16" text-anchor="middle">Access Dashboard</text>
+</svg>

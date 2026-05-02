@@ -34,11 +34,14 @@ public class CheckerPanel extends JPanel {
         headerPanel.add(header, hgbc);
         add(headerPanel, BorderLayout.NORTH);
 
+        JPanel mainContent = new JPanel(new BorderLayout());
+        mainContent.setOpaque(false);
+
         JPanel searchPanel = new JPanel(new GridBagLayout());
         searchPanel.setBackground(StyleConstants.ROSE_GOLD);
         searchPanel.setBorder(BorderFactory.createCompoundBorder(
             BorderFactory.createMatteBorder(0, 0, 4, 0, StyleConstants.GOLD_ACCENT),
-            BorderFactory.createEmptyBorder(40, 40, 40, 40)
+            BorderFactory.createEmptyBorder(20, 40, 20, 40)
         ));
         
         GridBagConstraints sgbc = new GridBagConstraints();
@@ -50,33 +53,44 @@ public class CheckerPanel extends JPanel {
         searchPanel.add(lbl, sgbc);
         
         sgbc.gridx = 1;
-        uuidSearchField.setFont(new Font("Monospaced", Font.BOLD, 52));
+        sgbc.weightx = 1.0;
+        sgbc.fill = GridBagConstraints.HORIZONTAL;
+        uuidSearchField.setFont(new Font("Monospaced", Font.BOLD, 36));
         uuidSearchField.setHorizontalAlignment(JTextField.CENTER);
         StyleConstants.styleTextField(uuidSearchField);
+        uuidSearchField.setPreferredSize(new Dimension(300, 60));
         searchPanel.add(uuidSearchField, sgbc);
         
         sgbc.gridx = 2;
+        sgbc.weightx = 0;
+        sgbc.fill = GridBagConstraints.NONE;
         JButton searchBtn = new JButton("VALIDATE ID");
         StyleConstants.styleButton(searchBtn);
         searchPanel.add(searchBtn, sgbc);
-        add(searchPanel, BorderLayout.CENTER);
+
+        sgbc.gridx = 3;
+        JButton backBtn = new JButton("Back to Dashboard");
+        backBtn.setFont(StyleConstants.REGULAR_FONT);
+        backBtn.setBackground(Color.DARK_GRAY);
+        backBtn.setForeground(Color.WHITE);
+        backBtn.addActionListener(e -> mainFrame.showPanel("USER_DASHBOARD"));
+        searchPanel.add(backBtn, sgbc);
+
+        mainContent.add(searchPanel, BorderLayout.NORTH);
 
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
         infoPanel.setOpaque(false);
-        infoPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
+        infoPanel.setBorder(BorderFactory.createEmptyBorder(30, 50, 30, 50));
         
         JPanel wrapper = new JPanel(new BorderLayout());
         wrapper.setOpaque(false);
         wrapper.add(infoPanel, BorderLayout.NORTH);
-        add(new JScrollPane(wrapper), BorderLayout.SOUTH);
+        mainContent.add(new JScrollPane(wrapper), BorderLayout.CENTER);
+
+        add(mainContent, BorderLayout.CENTER);
 
         searchBtn.addActionListener(e -> searchMember());
         uuidSearchField.addActionListener(e -> searchMember());
-
-        JButton backBtn = new JButton("Return to Dashboard");
-        backBtn.setFont(StyleConstants.REGULAR_FONT);
-        backBtn.addActionListener(e -> mainFrame.showPanel("USER_DASHBOARD"));
-        searchPanel.add(backBtn); // Added to search bar for easy access
     }
 
     private void searchMember() {
